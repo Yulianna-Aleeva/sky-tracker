@@ -2,7 +2,7 @@ import psycopg2
 
 from src.config import get_db_config, get_logger
 from src.interaction.menu import run_menu
-from src.storage.DBSaver import DBSaver
+from src.storage.db_saver import DBSaver
 
 logger = get_logger(__name__)
 

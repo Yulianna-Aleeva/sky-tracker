@@ -3,7 +3,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from src.classes.db_manager import DBManager
-from src.storage.DBSaver import DBSaver
+from src.storage.db_saver import DBSaver
 
 
 @pytest.fixture
