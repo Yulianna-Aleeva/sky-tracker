@@ -22,36 +22,33 @@ def test_create_tables(mock_cursor):
     """Тест создания таблиц."""
     saver = DBSaver(mock_cursor)
     saver.create_tables()
-    assert mock_cursor.execute.call_count == 2
+    assert mock_cursor.execute.call_count == 4
 
 
-@patch("requests.get")
-@patch("src.storage.DBSaver.USER_SETTINGS")
-def test_populate_countries(mock_settings, mock_get, mock_cursor):
+@patch("src.storage.db_saver.USER_SETTINGS")
+def test_populate_countries(mock_settings, mock_cursor):
     """Тест заполнения стран координатами."""
     mock_settings.get.side_effect = lambda key, default=None: {
         "user_countries": ["Fiji"],
-        "country_coordinates": {"Fiji": [-18.3, -17.2, 177.2, 178.8]},
     }.get(key, default)
-
     saver = DBSaver(mock_cursor)
-    saver.populate_countries()
-    mock_cursor.execute.assert_called_once()
+    mock_api_adapter = MagicMock()
+    mock_api_adapter._get_coordinates.return_value = [-18.3, -17.2, 177.2, 178.8]
+    saver.populate_countries(mock_api_adapter)
+    assert mock_cursor.execute.call_count == 1
+    mock_api_adapter._get_coordinates.assert_called_once_with("Fiji")
 
 
-@patch("requests.get")
-@patch("src.storage.DBSaver.USER_SETTINGS")
-def test_update_aeroplanes_online(mock_settings, mock_get, mock_cursor):
+@patch("src.storage.db_saver.USER_SETTINGS")
+def test_update_aeroplanes_online(mock_settings, mock_cursor):
     """Тест обновления самолетов из API."""
-    mock_settings.get.return_value = "http://test"
-    mock_get.return_value.json.return_value = {
-        "states": [["icao1", "AFL123 ", "Russia", 0, 0, 0, 0, 0, 250.0, 0, 0, False]]
-    }
     mock_cursor.fetchall.return_value = [("Russia", 1)]
-
     saver = DBSaver(mock_cursor)
-    saver.update_aeroplanes_online()
+    mock_api_adapter = MagicMock()
+    mock_api_adapter.get_aeroplanes.return_value = [["icao1", "AFL123", "Russia", 0, 0, 0, 0, 0, 250.0, 0, 0, False]]
+    saver.update_aeroplanes_online(mock_api_adapter)
     assert mock_cursor.execute.call_count == 3
+    mock_api_adapter.get_aeroplanes.assert_called_once_with("Russia")
 
 
 @patch("psycopg2.connect")
@@ -80,7 +77,6 @@ def test_get_avg_speed(mock_connect, db_manager):
     mock_cur = mock_connect.return_value.__enter__.return_value.cursor.return_value.__enter__.return_value
     mock_cur.fetchone.return_value = (250.0,)
     assert db_manager.get_avg_speed() == 250.0
-
     mock_cur.fetchone.return_value = None
     assert db_manager.get_avg_speed() == 0.0
 
@@ -132,7 +128,6 @@ def test_get_db_config_success(mock_items, mock_has, mock_read):
 
     mock_has.return_value = True
     mock_items.return_value = [("user", "postgres"), ("password", "123")]
-
     res = get_db_config()
     assert res == {"user": "postgres", "password": "123"}
 
@@ -143,6 +138,52 @@ def test_get_db_config_exception(mock_has):
     from src.config import get_db_config
 
     mock_has.return_value = False
-
     with pytest.raises(Exception):
         get_db_config()
+
+
+def test_update_aeroplanes_empty_countries(mock_cursor):
+    """Проверка очистки таблиц, если в базе данных нет стран для отслеживания."""
+    saver = DBSaver(mock_cursor)
+    mock_cursor.fetchall.return_value = []
+    mock_api_adapter = MagicMock()
+    saver.update_aeroplanes_online(mock_api_adapter)
+    assert mock_cursor.execute.call_count == 2
+    mock_api_adapter.get_aeroplanes.assert_not_called()
+
+
+def test_update_aeroplanes_no_states_returned(mock_cursor):
+    """Проверка пропуска шага вставки, если API вернуло пустой список самолетов."""
+    saver = DBSaver(mock_cursor)
+    mock_cursor.fetchall.return_value = [("Russia", 1)]
+    mock_api_adapter = MagicMock()
+    mock_api_adapter.get_aeroplanes.return_value = None
+    saver.update_aeroplanes_online(mock_api_adapter)
+    assert mock_cursor.execute.call_count == 2
+
+
+def test_update_aeroplanes_missing_state_fields(mock_cursor):
+    """Проверка подстановки значений по умолчанию при отсутствии полей callsign и velocity."""
+    saver = DBSaver(mock_cursor)
+    mock_cursor.fetchall.return_value = [("Russia", 1)]
+    mock_api_adapter = MagicMock()
+    mock_api_adapter.get_aeroplanes.return_value = [["icao_null", None, "Russia", 0, 0, 0, 0, 0, None, None]]
+    saver.update_aeroplanes_online(mock_api_adapter)
+    assert mock_cursor.execute.call_count == 3
+    called_args = [args for args, _ in mock_cursor.execute.call_args_list]
+    assert any("UNKNOWN" in str(arg) for arg in called_args)
+    assert any("0" in str(arg) or 0 in arg if isinstance(arg, tuple) else False for arg in called_args)
+
+
+@patch("src.storage.db_saver.USER_SETTINGS")
+def test_populate_countries_failed_coordinates(mock_settings, mock_cursor):
+    """Проверка корректной обработки ситуации, когда Nominatim не нашел страну."""
+    mock_settings.get.side_effect = lambda key, default=None: {
+        "user_countries": ["UnknownCountry"],
+    }.get(key, default)
+    saver = DBSaver(mock_cursor)
+    mock_api_adapter = MagicMock()
+    mock_api_adapter._get_coordinates.return_value = None
+    saver.populate_countries(mock_api_adapter)
+    assert mock_cursor.execute.call_count == 0
+    mock_api_adapter._get_coordinates.assert_called_once_with("UnknownCountry")

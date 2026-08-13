@@ -1,5 +1,6 @@
 import psycopg2
 
+from src.api.api_adapter import ApiAdapter
 from src.config import get_db_config, get_logger
 from src.interaction.menu import run_menu
 from src.storage.db_saver import DBSaver
@@ -15,6 +16,8 @@ def main() -> None:
     print("Подключение к PostgreSQL и обновление данных из API...")
     logger.info("Запуск инициализации базы данных...")
 
+    api_adapter = ApiAdapter()
+
     # 2. Подключаемся к базе, чтобы развернуть структуру таблиц и залить самолёты
     with psycopg2.connect(**db_params) as conn:
         with conn.cursor() as cur:
@@ -25,10 +28,10 @@ def main() -> None:
             db_saver.create_tables()
 
             # Скачиваем координаты стран
-            db_saver.populate_countries()
+            db_saver.populate_countries(api_adapter)
 
             # Скачиваем живые самолёты в воздухе
-            db_saver.update_aeroplanes_online()
+            db_saver.update_aeroplanes_online(api_adapter)
 
     print("База данных успешно обновлена!")
     logger.info("База данных готова. Запуск пользовательского меню.")
