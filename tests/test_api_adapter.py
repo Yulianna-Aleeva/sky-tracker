@@ -158,4 +158,4 @@ def test_get_saved_coords(api):
 @pytest.fixture(autouse=True)
 def _no_retry_wait(monkeypatch: pytest.MonkeyPatch) -> None:
     """Отключает задержку между попытками retry в тестах этого файла."""
-    monkeypatch.setattr(ApiAdapter.get_aeroplanes.retry, "wait", lambda *a, **kw: 0)
+    monkeypatch.setattr(ApiAdapter.get_aeroplanes.retry, "wait", lambda *a, **kw: 0)  # type: ignore[attr-defined]
