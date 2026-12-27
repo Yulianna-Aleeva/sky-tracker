@@ -1,0 +1,10 @@
+.git
+.gitignore
+.venv
+.idea
+__pycache__
+logs
+src/logs
+.env
+database.ini
+.coverage

@@ -14,7 +14,7 @@ BASE_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = BASE_DIR / "data"
 DATA_DIR.mkdir(exist_ok=True)
 
-FILE_PATH = os.environ["FILE_PATH"]
+FILE_PATH = os.getenv("FILE_PATH", str(DATA_DIR / "aeroplanes.json"))
 
 # === Настройки ===
 USER_SETTINGS_PATH = BASE_DIR / "user_settings.json"
@@ -67,17 +67,22 @@ def get_logger(name_file: str) -> logging.Logger:
 
 
 def get_db_config(filename: str = "database.ini", section: str = "postgresql") -> dict:
-    """Читает настройки подключения к базе данных из файла ini."""
-    # Создаем полный путь к файлу database.ini в корне проекта
+    """Читает настройки подключения к БД из файла ini или переменных окружения."""
     ini_path = BASE_DIR / filename
-
     parser = ConfigParser()
     parser.read(ini_path, encoding="utf-8")
 
-    # Проверяем, есть ли нужная секция (PostgreSQL) в файле
     if parser.has_section(section):
         params = parser.items(section)
-        # Превращаем список кортежей в словарь
         return {param[0]: param[1] for param in params}
+
+    if os.getenv("DB_HOST"):
+        return {
+            "host": os.environ["DB_HOST"],
+            "database": os.environ.get("DB_NAME", "sky_tracker"),
+            "user": os.environ.get("DB_USER", "postgres"),
+            "password": os.environ.get("DB_PASSWORD", "postgres"),
+            "port": os.environ.get("DB_PORT", "5432"),
+        }
 
     raise Exception(f"Секция {section} не найдена в файле {ini_path}")
