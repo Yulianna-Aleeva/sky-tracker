@@ -141,3 +141,56 @@ header {
 .home-link {
     font-size: 0.9rem;
 }
+
+/* === ШАПКА САЙТА (ЛОГОТИП «НЕБОКО» И НАВИГАЦИЯ) === */
+header {
+    background: #132238;               /* Глубокий ночной синий */
+    border-bottom: 1px solid #26466d;  /* Радарный синий контур */
+    padding: 0.9rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+}
+
+.brand-logo {
+    height: 68px;
+    border-radius: 10px;
+    border: 1px solid #38bdf8; /* Неоново-голубая рамка */
+}
+
+.brand-title {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #38e8ff;            /* Неоновый бирюзовый */
+    letter-spacing: 1px;
+}
+
+.brand-sub {
+    display: block;
+    font-size: 0.85rem;
+    color: #94a3b8;            /* Холодный серебристо-серый */
+}
+
+.home-link {
+    background: #1e293b;       /* Тёмно-сланцевый фон кнопки */
+    border: 1px solid #38bdf8; /* Неоново-голубая рамка */
+    color: #38bdf8;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.home-link:hover {
+    background: #38bdf8;       /* Заливка неоновым голубым при наведении */
+    color: #0f172a;            /* Тёмно-синий текст */
+}

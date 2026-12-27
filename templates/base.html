@@ -2,16 +2,22 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Sky Tracker</title>
+    <title>НебОко — Радар воздушного пространства</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <header>
-        <h1><a href="{{ url_for('index') }}">✈ Sky Tracker</a></h1>
-        <a href="{{ url_for('index') }}" class="home-link">🏠 На главную</a>
-    </header>
-    <main>
-        {% block content %}{% endblock %}
-    </main>
+<header>
+    <a href="{{ url_for('index') }}" class="brand">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="НебОко" class="brand-logo">
+        <div>
+            <span class="brand-title">НебОко</span>
+            <span class="brand-sub">Мониторинг воздушного пространства в реальном времени</span>
+        </div>
+    </a>
+    <a href="{{ url_for('index') }}" class="home-link">На главную</a>
+</header>
+<main>
+    {% block content %}{% endblock %}
+</main>
 </body>
 </html>
