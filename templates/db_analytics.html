@@ -3,13 +3,13 @@
 {% block content %}
 <div class="container">
     <h1 class="title-with-icon">
-        <img src="{{ url_for('static', filename='icon_analytics.png') }}" alt="" class="ui-icon-lg">
+        <img src="{{ url_for('static', filename='img/icon_chart.png') }}" alt="" class="ui-icon-lg">
         <span>Глобальная аналитика PostgreSQL</span>
     </h1>
 
     <div class="card" style="margin-bottom: 1.2rem;">
         <h2 class="title-with-icon">
-            <img src="{{ url_for('static', filename='icon_speed.png') }}" alt="" class="ui-icon">
+            <img src="{{ url_for('static', filename='img/icon_speed.png') }}" alt="" class="ui-icon">
             <span>Средняя скорость всех самолетов в воздухе</span>
         </h2>
         <p style="font-size: 1.4rem; font-weight: 700; color: #38e8ff; margin: 0.4rem 0 0;">{{ avg_speed }} м/с</p>
@@ -17,48 +17,48 @@
 
     <div class="card" style="margin-bottom: 1.2rem;">
         <h2 class="title-with-icon">
-            <img src="{{ url_for('static', filename='icon_regions.png') }}" alt="" class="ui-icon">
+            <img src="{{ url_for('static', filename='img/icon_regions.png') }}" alt="" class="ui-icon">
             <span>Количество самолетов по регионам</span>
         </h2>
         <table>
             <thead>
-                <tr>
-                    <th>Страна / Город</th>
-                    <th>Самолетов в небе</th>
-                </tr>
+            <tr>
+                <th>Страна / Город</th>
+                <th>Самолетов в небе</th>
+            </tr>
             </thead>
             <tbody>
-                {% for row in countries_count %}
-                <tr>
-                    <td>{{ row[0] }}</td>
-                    <td><strong>{{ row[1] }}</strong></td>
-                </tr>
-                {% endfor %}
+            {% for row in countries_count %}
+            <tr>
+                <td>{{ row[0] }}</td>
+                <td><strong>{{ row[1] }}</strong></td>
+            </tr>
+            {% endfor %}
             </tbody>
         </table>
     </div>
 
     <div class="card">
         <h2 class="title-with-icon">
-            <img src="{{ url_for('static', filename='icon_top.png') }}" alt="" class="ui-icon">
+            <img src="{{ url_for('static', filename='img/icon_top.png') }}" alt="" class="ui-icon">
             <span>Топ-10 самолетов со скоростью выше средней</span>
         </h2>
         <table>
             <thead>
-                <tr>
-                    <th>ICAO24</th>
-                    <th>Позывной</th>
-                    <th>Скорость (м/с)</th>
-                </tr>
+            <tr>
+                <th>ICAO24</th>
+                <th>Позывной</th>
+                <th>Скорость (м/с)</th>
+            </tr>
             </thead>
             <tbody>
-                {% for p in fast_planes %}
-                <tr>
-                    <td>{{ p[0] }}</td>
-                    <td>{{ p[1] }}</td>
-                    <td>{{ p[2] }}</td>
-                </tr>
-                {% endfor %}
+            {% for p in fast_planes %}
+            <tr>
+                <td>{{ p[0] }}</td>
+                <td>{{ p[1] }}</td>
+                <td>{{ p[2] }}</td>
+            </tr>
+            {% endfor %}
             </tbody>
         </table>
     </div>

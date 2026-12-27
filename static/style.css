@@ -4,7 +4,6 @@
     --glass-bg: rgba(19, 34, 56, 0.52); /* Полупрозрачное тёмно-синее стекло */
     --neon-cyan: #38e8ff;               /* Неоновый бирюзовый (логотип и акценты) */
     --sky-blue: #38bdf8;                /* Небесно-голубой (кнопки и рамки) */
-    --sky-hover: #0ea5e9;               /* Насыщенный голубой при наведении */
     --text-light: #e2e8f0;              /* Светло-серебристый основной текст */
     --text-muted: #94a3b8;              /* Приглушённый серо-голубой */
     --border-line: rgba(56, 189, 248, 0.25); /* Тонкий радарный контур */
@@ -16,7 +15,7 @@
 body {
     font-family: system-ui, sans-serif;
     background: linear-gradient(rgba(11, 25, 44, 0.52), rgba(11, 25, 44, 0.65)),
-                url('/static/bg.png') no-repeat center center fixed;
+                url('/static/img/bg.png') no-repeat center center fixed;
     background-size: cover;
     color: var(--text-light);
     margin: 0;
@@ -45,15 +44,30 @@ main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
 h1, h2, h3 { color: var(--text-light); }
 a { color: var(--sky-blue); }
 
-/* === ИКОНКИ И КНОПКИ НАВИГАЦИИ === */
-.title-with-icon { display: flex; align-items: center; gap: 10px; }
-.ui-icon { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border-line); }
-.ui-icon-lg { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--sky-blue); }
+/* === ИКОНКИ И НАВИГАЦИЯ === */
+.title-with-icon { display: flex; align-items: center; gap: 14px; }
+
+.ui-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    border: 1px solid var(--sky-blue);
+    box-shadow: 0 0 10px rgba(56, 232, 255, 0.25);
+    flex-shrink: 0;
+}
+
+.ui-icon-lg {
+    width: 58px;
+    height: 58px;
+    border-radius: 12px;
+    border: 1px solid var(--sky-blue);
+    flex-shrink: 0;
+}
 
 .home-link, .nav-pill {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     background: var(--glass-bg);
     backdrop-filter: blur(4px);
     border: 1px solid var(--sky-blue);
@@ -67,26 +81,61 @@ a { color: var(--sky-blue); }
 
 .home-link:hover, .nav-pill:hover { background: var(--sky-blue); color: var(--bg-dark); }
 
-/* === ПОЛЯ ВВОДА И КНОПКИ === */
-select, button, input[type="text"], input[type="number"] {
-    padding: 0.5rem 1rem;
-    font-size: 1rem;
-    border-radius: 6px;
-    margin-right: 0.5rem;
+/* === ВЕРХНЯЯ ПАНЕЛЬ НА ГЛАВНОЙ === */
+.top-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
 }
 
-button { background: var(--sky-blue); color: var(--bg-dark); border: none; font-weight: 600; cursor: pointer; }
-button:hover { background: var(--sky-hover); }
+.custom-search-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(6px);
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(56, 232, 255, 0.35);
+}
 
-input[type="text"], input[type="number"], select {
+/* === ПОЛЯ ВВОДА И КНОПКИ === */
+select, input[type="text"], input[type="number"] {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.95rem;
+    border-radius: 6px;
     border: 1px solid var(--border-line);
     background: var(--glass-bg);
     backdrop-filter: blur(4px);
     color: var(--text-light);
+    margin-right: 0.5rem;
 }
 
+.custom-search-form input[type="text"] { width: 255px; margin: 0; }
 input[type="text"]::placeholder { color: #64748b; }
 input[type="number"] { width: 120px; }
+
+button {
+    background: rgba(15, 38, 66, 0.78);
+    color: var(--neon-cyan);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    padding: 0.45rem 1.1rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background: rgba(56, 189, 248, 0.22);
+    border-color: var(--neon-cyan);
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(56, 232, 255, 0.35);
+}
 
 /* === МЕНЮ И КАРТОЧКИ === */
 .menu { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
@@ -117,23 +166,3 @@ input[type="number"] { width: 120px; }
 table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
 th, td { padding: 0.55rem; border-bottom: 1px solid var(--border-line); text-align: left; }
 th { background: var(--glass-bg); color: var(--sky-blue); }
-
-.title-with-icon { display: flex; align-items: center; gap: 14px; }
-.ui-icon { width: 42px; height: 42px; border-radius: 8px; border: 1px solid var(--border-line); flex-shrink: 0; }
-.ui-icon-lg { width: 50px; height: 50px; border-radius: 10px; border: 1px solid var(--sky-blue); flex-shrink: 0; }
-
-.card-custom {
-    background: linear-gradient(rgba(19, 34, 56, 0.72), rgba(19, 34, 56, 0.78)),
-                url('/static/icon_input.png') no-repeat center center;
-    background-size: cover;
-}
-
-.title-with-icon { display: flex; align-items: center; gap: 14px; }
-.ui-icon { width: 54px; height: 54px; border-radius: 10px; border: 1px solid var(--border-line); flex-shrink: 0; }
-.ui-icon-lg { width: 62px; height: 62px; border-radius: 12px; border: 1px solid var(--sky-blue); flex-shrink: 0; }
-
-.card-custom {
-    background: linear-gradient(rgba(19, 34, 56, 0.58), rgba(19, 34, 56, 0.65)),
-                url('/static/icon_input.png') no-repeat center center;
-    background-size: 138% 138%;
-}

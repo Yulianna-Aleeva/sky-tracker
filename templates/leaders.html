@@ -8,7 +8,7 @@
 <div class="cards">
     <div class="card">
         <h3 class="title-with-icon">
-            <img src="{{ url_for('static', filename='icon_fast.png') }}" alt="" class="ui-icon">
+            <img src="{{ url_for('static', filename='img/icon_fast.png') }}" alt="" class="ui-icon">
             <span>Самый быстрый</span>
         </h3>
         <p><b>{{ leaders.fastest.callsign or '-' }}</b> ({{ leaders.fastest.origin_country or '-' }})</p>
@@ -16,7 +16,7 @@
     </div>
     <div class="card">
         <h3 class="title-with-icon">
-            <img src="{{ url_for('static', filename='icon_altitude.png') }}" alt="" class="ui-icon">
+            <img src="{{ url_for('static', filename='img/icon_altitude.png') }}" alt="" class="ui-icon">
             <span>Выше всех</span>
         </h3>
         <p><b>{{ leaders.highest.callsign or '-' }}</b> ({{ leaders.highest.origin_country or '-' }})</p>
@@ -24,7 +24,7 @@
     </div>
     <div class="card">
         <h3 class="title-with-icon">
-            <img src="{{ url_for('static', filename='icon_climb.png') }}" alt="" class="ui-icon">
+            <img src="{{ url_for('static', filename='img/icon_climb.png') }}" alt="" class="ui-icon">
             <span>Крутой набор</span>
         </h3>
         <p><b>{{ leaders.steepest.callsign or '-' }}</b> ({{ leaders.steepest.origin_country or '-' }})</p>
