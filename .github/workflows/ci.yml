@@ -50,11 +50,6 @@ jobs:
 
       - name: Run tests
         env:
-          DB_HOST: localhost
-          DB_NAME: sky_tracker
-          DB_USER: postgres
-          DB_PASSWORD: postgres
-          DB_PORT: 5432
           FILE_PATH: data/aeroplanes.json
         run: pytest
 
