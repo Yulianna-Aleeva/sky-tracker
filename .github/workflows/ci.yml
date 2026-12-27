@@ -39,6 +39,7 @@ jobs:
           pip install --upgrade pip poetry
           poetry config virtualenvs.create false
           poetry install --no-interaction --no-ansi
+          pip install isort black flake8 mypy pytest
 
       - name: Check formatting and linters
         run: |
