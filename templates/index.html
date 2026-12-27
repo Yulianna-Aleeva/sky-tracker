@@ -3,15 +3,19 @@
 {% block content %}
 <h2>Выберите страну</h2>
 
-<div class="mb-4 text-left" style="display: block; clear: both;">
-    <a href="/db-analytics" class="btn btn-success font-weight-bold shadow-sm" style="display: inline-block; text-decoration: none;">
-        📊 Открыть аналитику PostgreSQL
+<div style="margin-bottom: 1.5rem;">
+    <a href="/db-analytics" class="nav-pill">
+        <img src="{{ url_for('static', filename='icon_analytics.png') }}" alt="" class="ui-icon">
+        <span>Открыть аналитику PostgreSQL</span>
     </a>
 </div>
 
 <div class="cards">
-    <div class="card">
-        <h3>✏ Свой ввод</h3>
+    <div class="card card-custom">
+        <h3 class="title-with-icon">
+            <img src="{{ url_for('static', filename='icon_edit.png') }}" alt="" class="ui-icon">
+            <span>Свой ввод</span>
+        </h3>
         <form action="{{ url_for('planes') }}" method="post">
             <input type="hidden" name="country" value="__custom__">
             <input type="text" name="custom_country" placeholder="Например: Germany" required>

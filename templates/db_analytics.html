@@ -1,25 +1,27 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="container mt-4">
-    <h1 class="mb-3">📊 Глобальная аналитика PostgreSQL</h1>
+<div class="container">
+    <h1 class="title-with-icon">
+        <img src="{{ url_for('static', filename='icon_analytics.png') }}" alt="" class="ui-icon-lg">
+        <span>Глобальная аналитика PostgreSQL</span>
+    </h1>
 
-    <!-- Фиксированный отступ снизу -->
-    <div style="margin-bottom: 2.5rem; display: block; clear: both;">
-        <a href="/" class="btn btn-sm btn-outline-secondary shadow-sm">⬅️ На главную</a>
+    <div class="card" style="margin-bottom: 1.2rem;">
+        <h2 class="title-with-icon">
+            <img src="{{ url_for('static', filename='icon_speed.png') }}" alt="" class="ui-icon">
+            <span>Средняя скорость всех самолетов в воздухе</span>
+        </h2>
+        <p style="font-size: 1.4rem; font-weight: 700; color: #38e8ff; margin: 0.4rem 0 0;">{{ avg_speed }} м/с</p>
     </div>
 
-    <!-- Блок 1: Средняя скорость -->
-    <div class="card p-4 mb-4 shadow-sm">
-        <h2>✈️ Средняя скорость всех самолетов в воздухе</h2>
-        <p class="h3 text-success font-weight-bold">{{ avg_speed }} м/с</p>
-    </div>
-
-    <!-- Блок 2: Самолеты по странам -->
-    <div class="card p-4 mb-4 shadow-sm">
-        <h2>🌍 Количество самолетов по регионам</h2>
-        <table class="table table-bordered table-striped mt-3">
-            <thead class="thead-light">
+    <div class="card" style="margin-bottom: 1.2rem;">
+        <h2 class="title-with-icon">
+            <img src="{{ url_for('static', filename='icon_regions.png') }}" alt="" class="ui-icon">
+            <span>Количество самолетов по регионам</span>
+        </h2>
+        <table>
+            <thead>
                 <tr>
                     <th>Страна / Город</th>
                     <th>Самолетов в небе</th>
@@ -36,11 +38,13 @@
         </table>
     </div>
 
-    <!-- Блок 3: Быстрые самолеты -->
-    <div class="card p-4 mb-4 shadow-sm">
-        <h2>⚡ Топ-10 самолетов со скоростью выше средней</h2>
-        <table class="table table-bordered table-striped mt-3">
-            <thead class="thead-light">
+    <div class="card">
+        <h2 class="title-with-icon">
+            <img src="{{ url_for('static', filename='icon_top.png') }}" alt="" class="ui-icon">
+            <span>Топ-10 самолетов со скоростью выше средней</span>
+        </h2>
+        <table>
+            <thead>
                 <tr>
                     <th>ICAO24</th>
                     <th>Позывной</th>

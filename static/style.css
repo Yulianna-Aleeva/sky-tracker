@@ -1,188 +1,63 @@
+/* === ПАЛИТРА ЦВЕТОВ («НЕБОКО») === */
+:root {
+    --bg-dark: #0f172a;                 /* Ночной радарный тёмно-синий */
+    --glass-bg: rgba(19, 34, 56, 0.52); /* Полупрозрачное тёмно-синее стекло */
+    --neon-cyan: #38e8ff;               /* Неоновый бирюзовый (логотип и акценты) */
+    --sky-blue: #38bdf8;                /* Небесно-голубой (кнопки и рамки) */
+    --sky-hover: #0ea5e9;               /* Насыщенный голубой при наведении */
+    --text-light: #e2e8f0;              /* Светло-серебристый основной текст */
+    --text-muted: #94a3b8;              /* Приглушённый серо-голубой */
+    --border-line: rgba(56, 189, 248, 0.25); /* Тонкий радарный контур */
+}
+
 * { box-sizing: border-box; }
 
+/* === ОБЩИЙ ФОН С РАДАРОМ === */
 body {
     font-family: system-ui, sans-serif;
-    background: #0f172a;
-    color: #e2e8f0;
+    background: linear-gradient(rgba(11, 25, 44, 0.52), rgba(11, 25, 44, 0.65)),
+                url('/static/bg.png') no-repeat center center fixed;
+    background-size: cover;
+    color: var(--text-light);
     margin: 0;
     padding: 0;
+    min-height: 100vh;
 }
 
+/* === ШАПКА САЙТА === */
 header {
-    background: #1e293b;
-    padding: 1rem 2rem;
-}
-
-header h1 a {
-    color: #38bdf8;
-    text-decoration: none;
-}
-
-main {
-    max-width: 900px;
-    margin: 2rem auto;
-    padding: 0 1rem;
-}
-
-h2, h3 {
-    color: #e2e8f0;
-}
-
-select, button {
-    padding: 0.5rem 1rem;
-    font-size: 1rem;
-    border-radius: 6px;
-    border: none;
-    margin-right: 0.5rem;
-}
-
-button {
-    background: #38bdf8;
-    color: #0f172a;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #0ea5e9;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 1rem;
-}
-
-th, td {
-    padding: 0.5rem;
-    border-bottom: 1px solid #334155;
-    text-align: left;
-}
-
-th {
-    background: #1e293b;
-    color: #38bdf8;
-}
-
-a {
-    color: #38bdf8;
-}
-
-.menu {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 1rem 0;
-}
-
-.menu a {
-    background: #1e293b;
-    padding: 0.5rem 0.9rem;
-    border-radius: 6px;
-    text-decoration: none;
-    color: #38bdf8;
-    font-size: 0.9rem;
-}
-
-.menu a:hover {
-    background: #38bdf8;
-    color: #0f172a;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem;
-    margin-top: 1rem;
-}
-
-.card {
-    background: #1e293b;
-    padding: 1rem 1.2rem;
-    border-radius: 8px;
-    border-left: 4px solid #38bdf8;
-}
-
-.card h3 {
-    margin-top: 0;
-    color: #38bdf8;
-}
-
-input[type="text"] {
-    padding: 0.5rem 1rem;
-    font-size: 1rem;
-    border-radius: 6px;
-    border: 1px solid #334155;
-    background: #1e293b;
-    color: #e2e8f0;
-    margin-right: 0.5rem;
-}
-
-input[type="text"]::placeholder {
-    color: #64748b;
-}
-
-input[type="number"] {
-    padding: 0.5rem 1rem;
-    font-size: 1rem;
-    border-radius: 6px;
-    border: 1px solid #334155;
-    background: #1e293b;
-    color: #e2e8f0;
-    margin-right: 0.5rem;
-    width: 120px;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.home-link {
-    font-size: 0.9rem;
-}
-
-/* === ШАПКА САЙТА (ЛОГОТИП «НЕБОКО» И НАВИГАЦИЯ) === */
-header {
-    background: #132238;               /* Глубокий ночной синий */
-    border-bottom: 1px solid #26466d;  /* Радарный синий контур */
+    background: rgba(19, 34, 56, 0.55);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #26466d;
     padding: 0.9rem 2rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.brand {
-    display: flex;
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.brand-logo { height: 68px; border-radius: 10px; border: 1px solid var(--sky-blue); }
+.brand-title { display: block; font-size: 1.6rem; font-weight: 700; color: var(--neon-cyan); letter-spacing: 1px; }
+.brand-sub { display: block; font-size: 0.85rem; color: var(--text-muted); }
+
+/* === ОСНОВНОЙ КОНТЕЙНЕР И ЗАГОЛОВКИ === */
+main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1, h2, h3 { color: var(--text-light); }
+a { color: var(--sky-blue); }
+
+/* === ИКОНКИ И КНОПКИ НАВИГАЦИИ === */
+.title-with-icon { display: flex; align-items: center; gap: 10px; }
+.ui-icon { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border-line); }
+.ui-icon-lg { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--sky-blue); }
+
+.home-link, .nav-pill {
+    display: inline-flex;
     align-items: center;
-    gap: 14px;
-    text-decoration: none;
-}
-
-.brand-logo {
-    height: 68px;
-    border-radius: 10px;
-    border: 1px solid #38bdf8; /* Неоново-голубая рамка */
-}
-
-.brand-title {
-    display: block;
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: #38e8ff;            /* Неоновый бирюзовый */
-    letter-spacing: 1px;
-}
-
-.brand-sub {
-    display: block;
-    font-size: 0.85rem;
-    color: #94a3b8;            /* Холодный серебристо-серый */
-}
-
-.home-link {
-    background: #1e293b;       /* Тёмно-сланцевый фон кнопки */
-    border: 1px solid #38bdf8; /* Неоново-голубая рамка */
-    color: #38bdf8;
+    gap: 8px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(4px);
+    border: 1px solid var(--sky-blue);
+    color: var(--sky-blue);
     padding: 0.5rem 1rem;
     border-radius: 6px;
     text-decoration: none;
@@ -190,7 +65,75 @@ header {
     font-weight: 600;
 }
 
-.home-link:hover {
-    background: #38bdf8;       /* Заливка неоновым голубым при наведении */
-    color: #0f172a;            /* Тёмно-синий текст */
+.home-link:hover, .nav-pill:hover { background: var(--sky-blue); color: var(--bg-dark); }
+
+/* === ПОЛЯ ВВОДА И КНОПКИ === */
+select, button, input[type="text"], input[type="number"] {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    border-radius: 6px;
+    margin-right: 0.5rem;
+}
+
+button { background: var(--sky-blue); color: var(--bg-dark); border: none; font-weight: 600; cursor: pointer; }
+button:hover { background: var(--sky-hover); }
+
+input[type="text"], input[type="number"], select {
+    border: 1px solid var(--border-line);
+    background: var(--glass-bg);
+    backdrop-filter: blur(4px);
+    color: var(--text-light);
+}
+
+input[type="text"]::placeholder { color: #64748b; }
+input[type="number"] { width: 120px; }
+
+/* === МЕНЮ И КАРТОЧКИ === */
+.menu { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+.menu a {
+    background: var(--glass-bg);
+    backdrop-filter: blur(4px);
+    padding: 0.5rem 0.9rem;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--sky-blue);
+    font-size: 0.9rem;
+}
+.menu a:hover { background: var(--sky-blue); color: var(--bg-dark); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(4px);
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-line);
+    border-left: 4px solid var(--sky-blue);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+.card h3 { margin-top: 0; color: var(--sky-blue); }
+
+/* === ТАБЛИЦЫ === */
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th, td { padding: 0.55rem; border-bottom: 1px solid var(--border-line); text-align: left; }
+th { background: var(--glass-bg); color: var(--sky-blue); }
+
+.title-with-icon { display: flex; align-items: center; gap: 14px; }
+.ui-icon { width: 42px; height: 42px; border-radius: 8px; border: 1px solid var(--border-line); flex-shrink: 0; }
+.ui-icon-lg { width: 50px; height: 50px; border-radius: 10px; border: 1px solid var(--sky-blue); flex-shrink: 0; }
+
+.card-custom {
+    background: linear-gradient(rgba(19, 34, 56, 0.72), rgba(19, 34, 56, 0.78)),
+                url('/static/icon_input.png') no-repeat center center;
+    background-size: cover;
+}
+
+.title-with-icon { display: flex; align-items: center; gap: 14px; }
+.ui-icon { width: 54px; height: 54px; border-radius: 10px; border: 1px solid var(--border-line); flex-shrink: 0; }
+.ui-icon-lg { width: 62px; height: 62px; border-radius: 12px; border: 1px solid var(--sky-blue); flex-shrink: 0; }
+
+.card-custom {
+    background: linear-gradient(rgba(19, 34, 56, 0.58), rgba(19, 34, 56, 0.65)),
+                url('/static/icon_input.png') no-repeat center center;
+    background-size: 138% 138%;
 }
