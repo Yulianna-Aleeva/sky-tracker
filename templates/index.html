@@ -20,10 +20,26 @@
     </form>
 </div>
 
+{% set continents = {
+'Russia - Moscow': 'Евразия · Восточная Европа',
+'China - Beijing': 'Евразия · Восточная Азия',
+'USA - New-York': 'Северная Америка',
+'Netherlands': 'Евразия · Западная Европа',
+'Switzerland': 'Евразия · Центральная Европа',
+'Singapore': 'Евразия · Юго-Восточная Азия',
+'Qatar': 'Евразия · Ближний Восток',
+'Luxembourg': 'Евразия · Западная Европа',
+'Rwanda': 'Африка',
+'Jamaica': 'Северная Америка · Карибский бассейн',
+'Suriname': 'Южная Америка',
+'Fiji': 'Австралия и Океания'
+} %}
+
 <div class="cards">
     {% for c in countries %}
     <div class="card">
-        <h3>{{ c }}</h3>
+        <h3 style="margin-bottom: 0.25rem;">{{ c }}</h3>
+        <p style="margin: 0 0 0.85rem; font-size: 0.8rem; color: var(--text-muted);">{{ continents.get(c, '') }}</p>
         <form action="{{ url_for('planes') }}" method="post">
             <input type="hidden" name="country" value="{{ c }}">
             <button type="submit">Показать</button>
